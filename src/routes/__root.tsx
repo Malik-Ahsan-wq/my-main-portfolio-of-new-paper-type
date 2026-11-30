@@ -3,17 +3,25 @@ import {
   Outlet,
   Link,
   createRootRouteWithContext,
+  useLocation,
   useRouter,
   HeadContent,
   Scripts,
 } from "@tanstack/react-router";
-import { useEffect, type ReactNode } from "react";
+import { useEffect, useRef, type ReactNode } from "react";
 
 import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
+import { startSmoothScroll, scrollToElement } from "../lib/smooth-scroll";
 import { Toaster } from "@/components/ui/sonner";
 
 const THEME_BOOTSTRAP = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(d)document.documentElement.classList.add("dark");}catch(e){}})();`;
+
+const FETCHPLY_WIDGET = {
+  src: "https://fetchply.com/widget.js?v=0.1.0",
+  "data-chatbot-id": "b4765466-d32b-4feb-980b-ed4ac45f1ad9",
+  defer: true,
+};
 
 const SITE_TITLE = "Ahsan Bashir — Full-Stack & Shopify Developer";
 const SITE_DESC =
@@ -79,6 +87,61 @@ function ErrorComponent({ error, reset }: { error: unknown; reset: () => void })
   );
 }
 
+function SmoothScroll() {
+  const router = useRouter();
+  const location = useLocation();
+  const initialHash = useRef(location.hash);
+
+  useEffect(() => startSmoothScroll(), []);
+
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (event.defaultPrevented || event.button !== 0) return;
+      if (event.metaKey || event.ctrlKey || event.altKey || event.shiftKey) return;
+
+      const anchor = event
+        .composedPath()
+        .find((node): node is HTMLAnchorElement => node instanceof HTMLAnchorElement);
+      if (!anchor || anchor.target === "_blank" || anchor.hasAttribute("download")) return;
+
+      const url = new URL(anchor.href, window.location.href);
+      if (url.origin !== window.location.origin) return;
+      if (url.hash.length < 2) return;
+
+      const samePage =
+        url.pathname === window.location.pathname && url.search === window.location.search;
+      const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+
+      // Cross-page links are left to the router; the hash effect scrolls once rendered.
+      if (!target || !samePage) return;
+
+      event.preventDefault();
+      scrollToElement(target);
+
+      if (window.location.hash !== url.hash) {
+        router.navigate({
+          href: `${url.pathname}${url.search}${url.hash}`,
+          hashScrollIntoView: false,
+        });
+      }
+    };
+
+    document.addEventListener("click", onClick, true);
+    return () => document.removeEventListener("click", onClick, true);
+  }, [router]);
+
+  useEffect(() => {
+    if (initialHash.current === location.hash) return;
+    initialHash.current = location.hash;
+    const id = decodeURIComponent(location.hash.replace(/^#/, ""));
+    if (!id) return;
+    const target = document.getElementById(id);
+    if (target) scrollToElement(target);
+  }, [location.hash]);
+
+  return null;
+}
+
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
     meta: [
@@ -126,7 +189,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         children: THEME_BOOTSTRAP,
       },
-   
+      FETCHPLY_WIDGET,
     ],
   }),
 
@@ -158,6 +221,7 @@ function RootComponent() {
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <Toaster />
+      <SmoothScroll />
     </QueryClientProvider>
   );
 }

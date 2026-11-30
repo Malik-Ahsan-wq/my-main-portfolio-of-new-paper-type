@@ -1,4 +1,4 @@
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Lock, Menu, X } from "lucide-react";
 import { Link } from "@tanstack/react-router";
@@ -27,25 +27,38 @@ function LiveDate() {
 export function Masthead() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
-  const [progress, setProgress] = useState(0);
+  const progressRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
-    const onScroll = () => {
+    let frame = 0;
+    const update = () => {
+      frame = 0;
       const max = document.documentElement.scrollHeight - window.innerHeight;
-      setProgress(max > 0 ? window.scrollY / max : 0);
+      const ratio = max > 0 ? window.scrollY / max : 0;
+      const progress = Math.min(1, Math.max(0, ratio));
+      if (progressRef.current) progressRef.current.style.transform = `scaleX(${progress})`;
       setScrolled(window.scrollY > 80);
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
     };
     onScroll();
     window.addEventListener("scroll", onScroll, { passive: true });
-    return () => window.removeEventListener("scroll", onScroll);
+    window.addEventListener("resize", onScroll, { passive: true });
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+    };
   }, []);
 
   return (
     <header className="sticky top-0 z-50 bg-paper/97 backdrop-blur-sm">
       {/* Reading progress bar */}
       <div
-        className="absolute top-0 left-0 h-[2px] bg-primary transition-[width] duration-150 ease-out z-10"
-        style={{ width: `${progress * 100}%` }}
+        ref={progressRef}
+        className="absolute top-0 left-0 h-[2px] w-full origin-left bg-primary will-change-transform z-10"
+        style={{ transform: "scaleX(0)" }}
         aria-hidden
       />
 
@@ -69,30 +82,6 @@ export function Masthead() {
               <p className="eyebrow text-[10px] text-muted-foreground tracking-[0.22em]">
                 Est. {PERSON.since}
               </p>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-
-      {/* Masthead title — hidden when scrolled */}
-      <AnimatePresence initial={false}>
-        {!scrolled && (
-          <motion.div
-            initial={{ height: 0, opacity: 0 }}
-            animate={{ height: "auto", opacity: 1 }}
-            exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.25, ease: [0.22, 1, 0.36, 1] }}
-            className="overflow-hidden border-b border-ink"
-          >
-            <div className="mx-auto max-w-6xl px-5 py-4 text-center">
-              <Link to="/" aria-label="Go to homepage" className="inline-block">
-                <h1 className="font-display text-[clamp(1.6rem,5vw,3rem)] font-black tracking-[0.12em] uppercase text-ink leading-none">
-                  {PERSON.paper}
-                </h1>
-                <p className="eyebrow text-[10px] text-muted-foreground mt-1 tracking-[0.28em]">
-                  {PERSON.role} · {PERSON.city}
-                </p>
-              </Link>
             </div>
           </motion.div>
         )}
