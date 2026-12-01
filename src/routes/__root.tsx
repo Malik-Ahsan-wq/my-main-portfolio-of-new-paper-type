@@ -15,7 +15,7 @@ import { reportLovableError } from "../lib/lovable-error-reporting";
 import { startSmoothScroll, scrollToElement } from "../lib/smooth-scroll";
 import { Toaster } from "@/components/ui/sonner";
 
-const THEME_BOOTSTRAP = `(function(){try{var t=localStorage.getItem("theme");var d=t?t==="dark":window.matchMedia("(prefers-color-scheme: dark)").matches;if(d)document.documentElement.classList.add("dark");}catch(e){}})();`;
+const THEME_BOOTSTRAP = `document.documentElement.classList.add("dark");`;
 
 const FETCHPLY_WIDGET = {
   src: "https://fetchply.com/widget.js?v=0.1.0",
