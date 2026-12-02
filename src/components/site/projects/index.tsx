@@ -65,7 +65,7 @@ export function Projects({ projects: staticProjects = PROJECTS }: ProjectsProps)
         </motion.div>
 
         <ProjectsGrid
-          projects={projects.slice(0, 4)}
+          projects={projects.slice(0, 6)}
           isLoading={isLoading && isSupabaseConfigured}
         />
 
