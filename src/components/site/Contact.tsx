@@ -60,7 +60,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="border-b border-ink/80 bg-paper" aria-labelledby="contact-title">
+    <section id="contact" className="bg-paper" aria-labelledby="contact-title">
       <motion.div
         variants={stagger}
         initial="hidden"
@@ -71,29 +71,23 @@ export function Contact() {
 
         {/* ── Section header ── */}
         <motion.div variants={fadeUp} className="mb-12">
-          <div className="flex items-baseline justify-between border-b-[3px] border-ink pb-0">
-            <div className="flex items-baseline gap-4">
-              <span className="eyebrow text-[10px] text-primary tracking-[0.25em]">Classifieds</span>
-              <h2
-                id="contact-title"
-                className="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-black uppercase tracking-[0.04em] text-ink"
-              >
-                Contact
-              </h2>
-            </div>
-            {/* Live availability pill */}
-            <span className="hidden items-center gap-2 sm:inline-flex">
-              <span className="relative flex size-2">
-                <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500/60" />
-                <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
-              </span>
-              <span className="eyebrow text-[10px] text-muted-foreground tracking-[0.2em]">
-                Available for work
-              </span>
+          <span className="eyebrow text-[10px] text-primary tracking-[0.25em]">Classifieds</span>
+          <h2
+            id="contact-title"
+            className="mt-2 font-display text-[clamp(1.8rem,4vw,2.8rem)] font-black text-ink"
+          >
+            Contact
+          </h2>
+          <div className="mt-3 h-[3px] w-12 bg-primary" />
+          {/* Live availability pill */}
+          <div className="mt-4 flex items-center gap-2">
+            <span className="relative flex size-2">
+              <span className="absolute inline-flex size-full animate-ping rounded-full bg-emerald-500/60" />
+              <span className="relative inline-flex size-2 rounded-full bg-emerald-500" />
             </span>
+            <span className="text-[13px] text-ink-soft">Available for work</span>
           </div>
-          <div className="mt-[3px] h-px bg-ink" />
-          <p className="mt-4 max-w-lg text-[14.5px] leading-relaxed text-ink-soft">
+          <p className="mt-3 max-w-lg text-[14.5px] leading-relaxed text-ink-soft">
             Have a project in mind? Let's build something great together. Fill in the form or
             reach out directly — I typically respond within 24 hours.
           </p>
@@ -106,10 +100,10 @@ export function Contact() {
           <motion.form
             variants={fadeUp}
             onSubmit={onSubmit}
-            className="border-2 border-ink bg-card shadow-paper"
+            className="border border-border bg-card shadow-paper"
           >
             {/* Form header */}
-            <div className="border-b-[3px] border-ink px-6 py-3">
+            <div className="border-b border-border px-6 py-3">
               <p className="eyebrow text-[10px] text-primary tracking-[0.25em]">Start a project</p>
             </div>
 

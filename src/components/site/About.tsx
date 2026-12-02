@@ -55,7 +55,7 @@ export function About() {
   return (
     <section
       id="about"
-      className="border-b border-ink/80 bg-paper-alt"
+      className="bg-paper-alt"
       aria-labelledby="about-title"
     >
       <motion.div
@@ -68,21 +68,14 @@ export function About() {
 
         {/* ── Section header ── */}
         <motion.div variants={fadeUp} className="mb-12">
-          <div className="flex items-baseline justify-between border-b-[3px] border-ink pb-0">
-            <div className="flex items-baseline gap-4">
-              <span className="eyebrow text-[10px] text-primary tracking-[0.25em]">Section A</span>
-              <h2
-                id="about-title"
-                className="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-black uppercase tracking-[0.04em] text-ink"
-              >
-                About Me
-              </h2>
-            </div>
-            <span className="eyebrow hidden text-[10px] text-muted-foreground tracking-[0.2em] sm:block">
-              Page 1 of 1
-            </span>
-          </div>
-          <div className="mt-[3px] h-px bg-ink" />
+          <span className="eyebrow text-[10px] text-primary tracking-[0.25em]">About Me</span>
+          <h2
+            id="about-title"
+            className="mt-2 font-display text-[clamp(1.8rem,4vw,2.8rem)] font-black text-ink"
+          >
+            Who I Am
+          </h2>
+          <div className="mt-3 h-[3px] w-12 bg-primary" />
         </motion.div>
 
         {/* ── Main two-column layout ── */}
@@ -177,7 +170,7 @@ export function About() {
           <motion.aside variants={fadeUp} className="space-y-5">
 
             {/* Photo frame */}
-            <div className="relative border-2 border-ink bg-card shadow-paper">
+            <div className="relative border border-border bg-card shadow-paper">
               <div className="aspect-[4/5] overflow-hidden bg-muted">
                 <img
                   src={heroPortrait}
@@ -198,8 +191,8 @@ export function About() {
             </div>
 
             {/* Meta info */}
-            <div className="border-2 border-ink bg-card shadow-paper">
-              <div className="border-b-[3px] border-ink px-4 py-2.5">
+            <div className="border border-border bg-card shadow-paper">
+              <div className="border-b border-border px-4 py-2.5">
                 <h3 className="eyebrow text-[10px] tracking-[0.25em] text-ink">Profile</h3>
               </div>
               <ul className="divide-y divide-border">
@@ -217,7 +210,7 @@ export function About() {
               href="#contact"
               whileHover={{ y: -2 }}
               transition={{ duration: 0.2, ease: EASE }}
-              className="group flex w-full items-center justify-between border-2 border-ink bg-ink px-5 py-4 text-paper transition-colors duration-300 hover:border-primary hover:bg-primary"
+              className="group flex w-full items-center justify-between border border-primary bg-primary px-5 py-4 text-paper transition-colors duration-300 hover:bg-primary/90"
             >
               <span className="eyebrow text-[10px] tracking-[0.2em]">Let's work together</span>
               <ArrowUpRight className="size-4 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />

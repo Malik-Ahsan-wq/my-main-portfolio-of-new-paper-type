@@ -202,8 +202,8 @@
   }
 }
 
-@utility column-rule {
-  border-right: 1px solid var(--border);
+@utility section-divider {
+  border-top: 1px solid var(--border);
 }
 
 @keyframes ticker-scroll {

@@ -57,7 +57,7 @@ export function Skills() {
   const items = [...TICKER, ...TICKER];
 
   return (
-    <section id="skills" className="border-b border-ink/80" aria-labelledby="skills-title">
+    <section id="skills" className="bg-paper" aria-labelledby="skills-title">
 
       {/* ── Market ticker ── */}
       <div className="overflow-hidden border-b-2 border-ink bg-ink py-3">
@@ -88,21 +88,14 @@ export function Skills() {
 
         {/* ── Section header ── */}
         <motion.div variants={fadeUp} className="mb-12">
-          <div className="flex items-baseline justify-between border-b-[3px] border-ink pb-0">
-            <div className="flex items-baseline gap-4">
-              <span className="eyebrow text-[10px] text-primary tracking-[0.25em]">Markets</span>
-              <h2
-                id="skills-title"
-                className="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-black uppercase tracking-[0.04em] text-ink"
-              >
-                Core Competencies
-              </h2>
-            </div>
-            <span className="eyebrow hidden text-[10px] text-muted-foreground tracking-[0.2em] sm:block">
-              Daily Close
-            </span>
-          </div>
-          <div className="mt-[3px] h-px bg-ink" />
+          <span className="eyebrow text-[10px] text-primary tracking-[0.25em]">Markets</span>
+          <h2
+            id="skills-title"
+            className="mt-2 font-display text-[clamp(1.8rem,4vw,2.8rem)] font-black text-ink"
+          >
+            Core Competencies
+          </h2>
+          <div className="mt-3 h-[3px] w-12 bg-primary" />
           <p className="mt-4 max-w-lg text-[14px] leading-relaxed text-ink-soft">
             A full spectrum of skills across frontend, backend, e-commerce and design —
             each honed through real-world production projects.
@@ -175,7 +168,7 @@ export function Skills() {
         </motion.div>
 
         {/* ── Soft skills ── */}
-        <motion.div variants={fadeUp} className="mt-10 border-t-2 border-ink pt-6">
+        <motion.div variants={fadeUp} className="mt-10 pt-6">
           <div className="mb-4 flex items-center gap-3">
             <span className="eyebrow text-[10px] text-primary tracking-[0.25em]">Soft Skills</span>
             <div className="h-px flex-1 bg-border" />

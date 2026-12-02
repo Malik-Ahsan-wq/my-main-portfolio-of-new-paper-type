@@ -115,7 +115,7 @@ export function Experience() {
   return (
     <section
       id="experience"
-      className="relative overflow-hidden border-b border-ink/80 bg-paper"
+      className="relative overflow-hidden bg-paper-alt"
       aria-labelledby="career-title"
     >
       <motion.div
@@ -128,21 +128,14 @@ export function Experience() {
 
         {/* ── Section header ── */}
         <motion.div variants={fadeUp} className="mb-12">
-          <div className="flex items-baseline justify-between border-b-[3px] border-ink pb-0">
-            <div className="flex items-baseline gap-4">
-              <span className="eyebrow text-[10px] text-primary tracking-[0.25em]">Career</span>
-              <h2
-                id="career-title"
-                className="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-black uppercase tracking-[0.04em] text-ink"
-              >
-                The Career
-              </h2>
-            </div>
-            <span className="eyebrow hidden text-[10px] text-muted-foreground tracking-[0.2em] sm:block">
-              {PERSON.experience} Experience
-            </span>
-          </div>
-          <div className="mt-[3px] h-px bg-ink" />
+          <span className="eyebrow text-[10px] text-primary tracking-[0.25em]">Career</span>
+          <h2
+            id="career-title"
+            className="mt-2 font-display text-[clamp(1.8rem,4vw,2.8rem)] font-black text-ink"
+          >
+            The Career
+          </h2>
+          <div className="mt-3 h-[3px] w-12 bg-primary" />
           <p className="mt-4 max-w-lg text-[14px] leading-relaxed text-ink-soft">
             Full-stack engineering, Shopify development and production deployment across
             companies and freelance engagements.
@@ -181,8 +174,8 @@ export function Experience() {
           <motion.aside variants={fadeUp} className="h-fit space-y-4 lg:sticky lg:top-24">
 
             {/* Education */}
-            <div className="border-2 border-ink bg-card shadow-paper">
-              <div className="flex items-center gap-2 border-b-[3px] border-ink px-4 py-2.5">
+            <div className="border border-border bg-card shadow-paper">
+              <div className="flex items-center gap-2 border-b border-border px-4 py-2.5">
                 <GraduationCap className="size-3.5 text-primary" />
                 <h3 className="eyebrow text-[10px] tracking-[0.22em] text-ink">Education</h3>
               </div>

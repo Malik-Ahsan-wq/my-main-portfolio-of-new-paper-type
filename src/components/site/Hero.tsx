@@ -164,7 +164,7 @@ export function Hero() {
 
   return (
     <section
-      className="relative overflow-hidden border-b border-ink/80 bg-paper"
+      className="relative overflow-hidden bg-paper"
       aria-labelledby="hero-headline"
       style={{ minHeight: "100svh" }}
     >

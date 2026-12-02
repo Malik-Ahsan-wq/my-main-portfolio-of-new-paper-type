@@ -24,7 +24,7 @@ export function Projects({ projects: staticProjects = PROJECTS }: ProjectsProps)
   return (
     <section
       id="projects"
-      className="relative overflow-hidden border-b border-ink/80 bg-paper-alt"
+      className="relative overflow-hidden bg-paper-alt"
       aria-labelledby="work-title"
     >
       <div
@@ -39,25 +39,15 @@ export function Projects({ projects: staticProjects = PROJECTS }: ProjectsProps)
         viewport={viewportOnce}
         className="relative mx-auto max-w-7xl px-5 py-16 sm:px-6 sm:py-20 lg:px-8"
       >
-        <motion.div
-          variants={fadeUp}
-          className="mb-12"
-        >
-          <div className="flex items-baseline justify-between border-b-[3px] border-ink pb-0">
-            <div className="flex items-baseline gap-4">
-              <span className="eyebrow text-[10px] text-primary tracking-[0.25em]">Selected Work</span>
-              <h2
-                id="work-title"
-                className="font-display text-[clamp(1.8rem,4vw,2.8rem)] font-black uppercase tracking-[0.04em] text-ink"
-              >
-                Projects
-              </h2>
-            </div>
-            <span className="eyebrow text-[10px] text-muted-foreground tracking-[0.2em] hidden sm:block">
-              Case Studies
-            </span>
-          </div>
-          <div className="h-px bg-ink mt-[3px]" />
+        <motion.div variants={fadeUp} className="mb-12">
+          <span className="eyebrow text-[10px] text-primary tracking-[0.25em]">Selected Work</span>
+          <h2
+            id="work-title"
+            className="mt-2 font-display text-[clamp(1.8rem,4vw,2.8rem)] font-black text-ink"
+          >
+            Projects
+          </h2>
+          <div className="mt-3 h-[3px] w-12 bg-primary" />
           <p className="mt-4 max-w-md text-[14.5px] leading-relaxed text-ink-soft">
             A selection of products and experiences designed and built. Click any screenshot to view
             it in fullscreen.

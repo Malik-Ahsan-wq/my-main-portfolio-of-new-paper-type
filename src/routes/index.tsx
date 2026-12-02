@@ -115,7 +115,7 @@ function Index() {
         transition={{ duration: 0.8, ease: EASE }}
       >
         <Masthead />
-        <main>
+        <main className="divide-y divide-border">
           <Hero />
           <About />
           <Projects />
