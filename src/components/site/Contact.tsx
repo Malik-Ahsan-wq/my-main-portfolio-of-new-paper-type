@@ -179,6 +179,63 @@ export function Contact() {
         </div>
       </motion.div>
 
+      {/* ── Big animated name banner ── */}
+      <div className="overflow-hidden border-t-2 border-ink bg-ink select-none">
+        {/* Letter-by-letter reveal row */}
+        <motion.div
+          initial="hidden"
+          whileInView="show"
+          viewport={{ once: true, margin: "-60px" }}
+          variants={{ hidden: {}, show: { transition: { staggerChildren: 0.045 } } }}
+          className="flex items-center justify-center gap-0 px-4 pt-8 pb-2 flex-wrap"
+        >
+          {"Ahsan M.Bashir".split("").map((char, i) => (
+            <motion.span
+              key={i}
+              variants={{
+                hidden: { opacity: 0, y: 60, rotateX: -40 },
+                show:   { opacity: 1, y: 0,  rotateX: 0,
+                  transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] } },
+              }}
+              className="font-display font-black text-paper leading-none tracking-tight"
+              style={{
+                fontSize: "clamp(3.2rem, 10vw, 9rem)",
+                display: "inline-block",
+                color: char === "." ? "var(--primary)" : undefined,
+              }}
+            >
+              {char === " " ? "\u00A0" : char}
+            </motion.span>
+          ))}
+        </motion.div>
+
+        {/* Scrolling marquee sub-line */}
+        <div
+          className="overflow-hidden border-t border-paper/10 py-2.5"
+          style={{
+            maskImage: "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)",
+            WebkitMaskImage: "linear-gradient(to right, transparent, #000 8%, #000 92%, transparent)",
+          }}
+        >
+          <motion.div
+            className="flex w-max gap-10 whitespace-nowrap"
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{ duration: 22, repeat: Infinity, ease: "linear" }}
+          >
+            {Array.from({ length: 8 }).map((_, i) => (
+              <span key={i} className="eyebrow flex items-center gap-10 text-[10px] text-paper/40 tracking-[0.28em]">
+                Full-Stack Developer
+                <span className="size-1 rotate-45 bg-primary/60" />
+                Shopify Expert
+                <span className="size-1 rotate-45 bg-primary/60" />
+                Next.js Engineer
+                <span className="size-1 rotate-45 bg-gold/60" />
+              </span>
+            ))}
+          </motion.div>
+        </div>
+      </div>
+
       <footer className="border-t border-ink">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 px-5 py-6">
           <div className="flex items-center gap-3">
