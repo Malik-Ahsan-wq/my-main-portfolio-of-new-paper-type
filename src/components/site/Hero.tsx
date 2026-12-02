@@ -101,13 +101,13 @@ export function Hero() {
       />
       <div
         aria-hidden
-        className="pointer-events-none absolute inset-0 opacity-[0.35]"
+        className="pointer-events-none absolute inset-0 opacity-[0.08]"
         style={{
           backgroundImage:
-            "linear-gradient(to right, rgba(0,0,0,0.04) 1px, transparent 1px), linear-gradient(to bottom, rgba(0,0,0,0.04) 1px, transparent 1px)",
+            "linear-gradient(to right, var(--ink) 1px, transparent 1px), linear-gradient(to bottom, var(--ink) 1px, transparent 1px)",
           backgroundSize: "56px 56px",
-          maskImage: "radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 80%)",
-          WebkitMaskImage: "radial-gradient(ellipse 80% 70% at 50% 40%, #000 30%, transparent 80%)",
+          maskImage: "radial-gradient(ellipse 90% 80% at 50% 40%, #000 35%, transparent 88%)",
+          WebkitMaskImage: "radial-gradient(ellipse 90% 80% at 50% 40%, #000 35%, transparent 88%)",
         }}
       />
 
@@ -275,7 +275,7 @@ export function Hero() {
 
       {/* ── Tech marquee ── */}
       <div
-        className="overflow-hidden border-t border-border bg-paper-alt py-3"
+        className="relative overflow-hidden border-t border-border bg-paper-alt py-3"
         aria-hidden
         style={{
           maskImage: "linear-gradient(to right,transparent,#000 6%,#000 94%,transparent)",
@@ -306,7 +306,7 @@ export function Hero() {
       </div>
 
       {/* ── Stats bar ── */}
-      <div className="border-t border-border bg-paper-alt">
+      <div className="relative border-t border-border bg-paper-alt">
         <motion.div
           variants={stagger}
           initial="hidden"
