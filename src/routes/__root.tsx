@@ -14,6 +14,7 @@ import appCss from "../styles.css?url";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { startSmoothScroll, scrollToElement } from "../lib/smooth-scroll";
 import { Toaster } from "@/components/ui/sonner";
+import { CustomCursor } from "@/components/site/CustomCursor";
 
 const THEME_BOOTSTRAP = `document.documentElement.classList.add("dark");`;
 
@@ -218,6 +219,7 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
+      <CustomCursor />
       {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
       <Outlet />
       <Toaster />

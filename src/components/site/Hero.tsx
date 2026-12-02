@@ -152,31 +152,6 @@ function useCrowd(crowdRef: React.RefObject<HTMLDivElement | null>, reduced: boo
   }, [crowdRef, reduced]);
 }
 
-/* ── Composer typewriter ── */
-function useComposerTypewriter(reduced: boolean) {
-  const things = ["a full-stack app", "a Shopify store", "a landing page", "a REST API", "a dashboard", "an e-commerce store"];
-
-  useEffect(() => {
-    const output = document.getElementById("hero-composer-thing");
-    if (!output || reduced) return;
-    let ti = 0, ci = things[0].length, deleting = false;
-    output.textContent = things[0];
-    const interval = setInterval(() => {
-      const word = things[ti];
-      if (!deleting) {
-        ci++;
-        if (ci > word.length) { deleting = true; ci = word.length + 8; }
-      } else {
-        ci--;
-        if (ci < 0) { deleting = false; ti = (ti + 1) % things.length; ci = 0; }
-      }
-      output.textContent = word.slice(0, Math.max(0, Math.min(ci, word.length)));
-    }, 70);
-    return () => clearInterval(interval);
-  // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [reduced]);
-}
-
 /* ══════════════════════════════════════════════════════════════
    HERO
 ══════════════════════════════════════════════════════════════ */
@@ -186,7 +161,6 @@ export function Hero() {
   const { text, active } = useTypewriter(ROLES, reduced);
 
   useCrowd(crowdRef, reduced);
-  useComposerTypewriter(reduced);
 
   return (
     <section
@@ -364,48 +338,7 @@ export function Hero() {
           ))}
         </motion.ul>
 
-        {/* ── Composer bar ── */}
-        <motion.div variants={fadeUp} className="relative mx-auto mt-10 w-full max-w-[580px]">
-          {/* Radial fade behind composer */}
-          <div
-            aria-hidden
-            className="pointer-events-none absolute -inset-x-20 -inset-y-6 -z-10"
-            style={{ background: "radial-gradient(closest-side, var(--paper) 40%, transparent)" }}
-          />
-          <p className="mb-3 eyebrow text-[10px] text-muted-foreground tracking-[0.22em]">
-            Let's build something together
-          </p>
-          <div className="relative border border-border bg-card p-3 pl-5 text-left shadow-paper">
-            {/* Animated border glow */}
-            <div
-              aria-hidden
-              className="pointer-events-none absolute inset-0 border border-primary/20"
-              style={{ animation: reduced ? "none" : "floo-orb-spin 6s linear infinite" }}
-            />
-            <div className="flex items-center gap-3">
-              <div className="min-w-0 flex-1 text-[16px] text-ink-soft font-serif">
-                Let's build{" "}
-                <b id="hero-composer-thing" className="font-semibold text-ink">
-                  a full-stack app
-                </b>
-                <i
-                  className="ml-0.5 inline-block w-0.5 bg-primary align-[-3px]"
-                  style={{
-                    height: "18px",
-                    animation: reduced ? "none" : "caret-blink 1s step-end infinite",
-                  }}
-                />
-              </div>
-              <a
-                href="#contact"
-                className="eyebrow inline-flex h-[42px] shrink-0 items-center gap-2 bg-primary px-5 text-[10px] text-primary-foreground tracking-[0.18em] transition-colors hover:bg-primary/80"
-              >
-                Start
-                <ArrowUpRight className="size-3.5" />
-              </a>
-            </div>
-          </div>
-        </motion.div>
+
       </motion.div>
 
       {/* ── Tech marquee ── */}

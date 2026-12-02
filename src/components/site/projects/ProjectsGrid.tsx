@@ -42,10 +42,11 @@ export function ProjectsGrid({ projects, isLoading = false }: ProjectsGridProps)
       >
         {isLoading
           ? Array.from({ length: 4 }).map((_, i) => <CardSkeleton key={i} />)
-          : projects.map((project) => (
+          : projects.map((project, i) => (
               <ProjectCard
                 key={project.name}
                 project={project}
+                index={i}
                 onImageClick={(imageIndex) => setActive({ project, index: imageIndex })}
               />
             ))}

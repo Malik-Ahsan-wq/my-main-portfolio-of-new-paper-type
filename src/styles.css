@@ -111,6 +111,13 @@
     overflow-x: clip;
   }
 
+  /* Hide native cursor on pointer devices — custom cursor takes over */
+  @media (pointer: fine) {
+    *, *::before, *::after {
+      cursor: none !important;
+    }
+  }
+
   ::selection {
     background: var(--primary);
     color: var(--primary-foreground);
