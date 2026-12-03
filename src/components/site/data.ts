@@ -14,6 +14,7 @@ export const PERSON = {
   phone: "+92 327 6227156",
   whatsapp: "923276227156",
   linkedin: "https://www.linkedin.com/in/m-ahsan-bashir/",
+  github: "https://github.com/ahsanbashir",
   resume: "/Ahsan.Dev (1).pdf",
   since: 2023,
   experience: "2+ Years",

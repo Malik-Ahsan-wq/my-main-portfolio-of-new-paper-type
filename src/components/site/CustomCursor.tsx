@@ -98,7 +98,7 @@ export function CustomCursor() {
         "a, button, [role='button'], input, textarea, select, label, [data-cursor-hover]"
       ) as HTMLElement | null;
       setHovered(!!hoverable);
-      setLabel(hoverable?.dataset.cursorLabel ?? null);
+      setLabel(hoverable?.dataset["cursorLabel"] ?? null);
     };
 
     let last = performance.now();
@@ -152,7 +152,7 @@ export function CustomCursor() {
             className="pointer-events-none fixed top-0 left-0 rounded-full"
             style={{
               x: tx,
-              y: trailY[i],
+              y: trailY[i] ?? mouseY,
               translateX: "-50%",
               translateY: "-50%",
               width:  size,

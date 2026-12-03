@@ -63,15 +63,15 @@ export const Component = () => {
     if (!output) return;
 
     let ti = 0;
-    let ci = things[0].length;
+    let ci = (things[0] ?? "").length;
     let deleting = false;
-    output.textContent = things[0];
+    output.textContent = things[0] ?? "";
 
     let typingInterval: ReturnType<typeof setInterval> | undefined;
 
     if (!reducedMotion) {
       typingInterval = setInterval(() => {
-        const word = things[ti];
+        const word = things[ti] ?? "";
         if (!deleting) {
           ci++;
           if (ci > word.length) { deleting = true; ci = word.length + 8; }
@@ -97,7 +97,7 @@ export const Component = () => {
       person.x = anywhere ? -5 + Math.random() * 110 : person.dir > 0 ? -5 : 104;
       person.depth = (person.t - 31) / 54;
       person.wrapper.style.cssText = `top:${person.t.toFixed(2)}%;width:${width.toFixed(1)}px;height:${(width * 1.35).toFixed(1)}px;z-index:${Math.floor(person.t)};`;
-      person.image.src = PEEPS[Math.floor(Math.random() * PEEPS.length)];
+      person.image.src = PEEPS[Math.floor(Math.random() * PEEPS.length)] ?? "";
       person.image.style.filter = `blur(${Math.max(0.04, (78 - person.t) * 0.05).toFixed(2)}px)`;
       person.image.style.transform = `scaleX(${person.dir})`;
     };
