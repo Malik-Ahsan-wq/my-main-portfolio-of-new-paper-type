@@ -1,4 +1,4 @@
-@import "tailwindcss" source("none")
+@import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
 
@@ -74,7 +74,7 @@
   --ink: #EDE8E0;
   --ink-soft: #A09890;
   --card: #1C1916;
-  --primary: #C0392B;
+  --primary: #C5A059;
   --primary-foreground: #F8F5F0;
   --secondary: #2A2520;
   --secondary-foreground: #EDE8E0;
