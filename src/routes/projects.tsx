@@ -9,6 +9,13 @@ import { toUiProject } from "@/components/site/projects/toUiProject";
 import { Lightbox } from "@/components/site/projects/Lightbox";
 import { useProjectsQuery } from "@/hooks/useProjects";
 import { isSupabaseConfigured } from "@/lib/supabase/client";
+import {
+  absoluteUrl,
+  OG_IMAGE_URL,
+  OG_IMAGE_WIDTH,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_ALT,
+} from "@/lib/site-meta";
 import type { Project } from "@/components/site/projects/types";
 
 /* ── Meta ── */
@@ -25,11 +32,20 @@ export const Route = createFileRoute("/projects")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
-      { property: "og:url", content: "/projects" },
+      { property: "og:url", content: absoluteUrl("/projects") },
+      { property: "og:image", content: OG_IMAGE_URL },
+      { property: "og:image:secure_url", content: OG_IMAGE_URL },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:width", content: OG_IMAGE_WIDTH },
+      { property: "og:image:height", content: OG_IMAGE_HEIGHT },
+      { property: "og:image:alt", content: OG_IMAGE_ALT },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESC },
+      { name: "twitter:image", content: OG_IMAGE_URL },
+      { name: "twitter:image:alt", content: OG_IMAGE_ALT },
     ],
+    links: [{ rel: "canonical", href: absoluteUrl("/projects") }],
   }),
 });
 
@@ -106,7 +122,10 @@ function ProjectCard({
 
         <ul className="mt-4 flex flex-wrap gap-1.5">
           {(lead ? project.tech : project.tech.slice(0, 4)).map((t) => (
-            <li key={t} className="border border-border px-2 py-0.5 text-[11px] text-muted-foreground">
+            <li
+              key={t}
+              className="border border-border px-2 py-0.5 text-[11px] text-muted-foreground"
+            >
               {t}
             </li>
           ))}
@@ -202,7 +221,10 @@ function ProjectsPage() {
                 All Projects
               </motion.h1>
 
-              <motion.p variants={fadeUp} className="mt-3 max-w-2xl text-[14.5px] leading-relaxed text-ink-soft">
+              <motion.p
+                variants={fadeUp}
+                className="mt-3 max-w-2xl text-[14.5px] leading-relaxed text-ink-soft"
+              >
                 Every product and experience I have designed and built — full-stack applications,
                 Shopify stores and developer tools. Click any screenshot to view it in fullscreen.
               </motion.p>
@@ -235,7 +257,9 @@ function ProjectsPage() {
               ) : !lead ? (
                 <div className="flex flex-col items-center py-24 text-center">
                   <Layers className="mb-4 size-10 text-muted-foreground/40" />
-                  <p className="font-display text-[1.2rem] font-black text-ink">No projects found</p>
+                  <p className="font-display text-[1.2rem] font-black text-ink">
+                    No projects found
+                  </p>
                 </div>
               ) : (
                 <motion.div variants={list} initial="hidden" animate="show" className="space-y-6">

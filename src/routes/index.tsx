@@ -10,6 +10,13 @@ import { Projects } from "@/components/site/projects";
 import { Contact } from "@/components/site/Contact";
 import { EASE } from "@/components/site/motion";
 import Compare from "@/components/site/Compare";
+import {
+  absoluteUrl,
+  OG_IMAGE_URL,
+  OG_IMAGE_WIDTH,
+  OG_IMAGE_HEIGHT,
+  OG_IMAGE_ALT,
+} from "@/lib/site-meta";
 
 const TITLE = "Ahsan Bashir — Full-Stack & Shopify Developer";
 const DESC =
@@ -24,12 +31,20 @@ export const Route = createFileRoute("/")({
       { property: "og:title", content: TITLE },
       { property: "og:description", content: DESC },
       { property: "og:type", content: "profile" },
-      { property: "og:url", content: "/" },
+      { property: "og:url", content: absoluteUrl("/") },
       { property: "og:site_name", content: "Ahsan Bashir" },
       { property: "og:locale", content: "en_US" },
+      { property: "og:image", content: OG_IMAGE_URL },
+      { property: "og:image:secure_url", content: OG_IMAGE_URL },
+      { property: "og:image:type", content: "image/png" },
+      { property: "og:image:width", content: OG_IMAGE_WIDTH },
+      { property: "og:image:height", content: OG_IMAGE_HEIGHT },
+      { property: "og:image:alt", content: OG_IMAGE_ALT },
       { name: "twitter:card", content: "summary_large_image" },
       { name: "twitter:title", content: TITLE },
       { name: "twitter:description", content: DESC },
+      { name: "twitter:image", content: OG_IMAGE_URL },
+      { name: "twitter:image:alt", content: OG_IMAGE_ALT },
       {
         name: "keywords",
         content:
@@ -37,7 +52,7 @@ export const Route = createFileRoute("/")({
       },
       { name: "author", content: "Ahsan Bashir" },
     ],
-    links: [{ rel: "canonical", href: "/" }],
+    links: [{ rel: "canonical", href: absoluteUrl("/") }],
     scripts: [
       {
         type: "application/ld+json",
@@ -49,8 +64,8 @@ export const Route = createFileRoute("/")({
           description: DESC,
           email: "mailto:mahsanraza3222@gmail.com",
           telephone: "+92-327-6227156",
-          url: "/",
-          image: "/favicon.svg",
+          url: absoluteUrl("/"),
+          image: OG_IMAGE_URL,
           address: {
             "@type": "PostalAddress",
             addressLocality: "Faisalabad",
